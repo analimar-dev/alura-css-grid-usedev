@@ -85,3 +85,48 @@
     top: 50%;
     transform: translateY(-50%);
 }
+
+
+@media screen and (max-width: 768px) {
+
+    /* ORGANIZAÇÃO DO GRID */
+    .cabecalho__nav_list {
+        grid-template-areas:
+            "logo sobre login perfil carrinho"
+            "input input input input input";
+
+        grid-template-columns: 1fr 2fr .5fr .5fr .5fr;
+    }
+
+    /* LOGO */
+    .cabecalho__nav_list_item:first-child {
+        grid-area: logo;
+        justify-self: center;
+    }
+
+    /* SOBRE NÓS */
+    .cabecalho__nav_list_item:nth-child(2) {
+        grid-area: sobre;
+    }
+
+    /* LOGIN */
+    .cabecalho__nav_list_item:nth-child(4) {
+        grid-area: login;
+    }
+
+    /* PERFIL */
+    .cabecalho__nav_list_item:nth-child(5) {
+        grid-area: perfil;
+    }
+
+    /* CARRINHO */
+    .cabecalho__nav_list_item:nth-child(6) {
+        grid-area: carrinho;
+    }
+
+    /* CAMPO DE PESQUISA */
+    .cabecalho__nav_list_item-input {
+        grid-area: input;
+    }
+
+}
