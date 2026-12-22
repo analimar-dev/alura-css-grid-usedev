@@ -1,0 +1,125 @@
+/* ==============================
+   RODAPÉ
+============================== */
+
+.rodape {
+    background-color: #101426;
+    color: #FFFFFF;
+    padding: 48px 12.5%;
+}
+
+/* Linhas do rodapé */
+
+.rodape__linha {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
+}
+
+/* Segunda linha */
+
+.rodape__linha + .rodape__linha {
+    grid-template-columns: 2fr 2fr;
+    border-top: 1px solid #39E58C;
+    padding-top: 32px;
+    padding-bottom: 0;
+}
+
+/* Colunas */
+
+.rodape__coluna {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Logo */
+
+.rodape__coluna_logo img {
+    width: 150px;
+    height: auto;
+}
+
+.rodape__coluna_logo_texto {
+    font-size: 14px;
+    color: #D1D5E0;
+}
+
+/* Títulos */
+
+.rodape__coluna_titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: 700;
+    color: #39E58C;
+    margin-bottom: 8px;
+}
+
+/* Listas */
+
+.rodape__coluna_list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rodape__coluna_list_item {
+    font-family: var(--fonte-texto);
+    font-size: 14px;
+    color: #D1D5E0;
+    line-height: 1.5;
+}
+
+/* Links */
+
+.rodape__coluna_link {
+    color: #D1D5E0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.rodape__coluna_link:hover {
+    color: #39E58C;
+}
+
+/* Pagamentos e redes sociais */
+
+.rodape__pagamentos,
+.rodape__redes_sociais {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Responsividade */
+
+@media (max-width: 1024px) {
+    .rodape {
+        padding: 40px 6%;
+    }
+
+    .rodape__linha {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .rodape {
+        padding: 32px 24px;
+    }
+
+    .rodape__linha,
+    .rodape__linha + .rodape__linha {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .rodape__linha + .rodape__linha {
+        padding-top: 28px;
+    }
+}
