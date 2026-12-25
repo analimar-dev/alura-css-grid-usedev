@@ -1,125 +1,114 @@
-/* ==============================
-   RODAPÉ
-============================== */
-
-.rodape {
-    background-color: #101426;
-    color: #FFFFFF;
-    padding: 48px 12.5%;
-}
-
-/* Linhas do rodapé */
-
 .rodape__linha {
     display: grid;
-    grid-template-columns: 2fr 1fr 1.5fr 1fr;
-    gap: 32px;
-    padding-bottom: 32px;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    margin-bottom: 32px;
 }
 
-/* Segunda linha */
-
-.rodape__linha + .rodape__linha {
-    grid-template-columns: 2fr 2fr;
-    border-top: 1px solid #39E58C;
+.rodape__linha:last-child {
+    border-top: 1.5px solid var(--cor-destaque-secundario);
     padding-top: 32px;
-    padding-bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
 }
 
-/* Colunas */
-
-.rodape__coluna {
-    display: flex;
-    flex-direction: column;
+.rodape__coluna_list-cartao {
+    display: inline-grid;
+    grid-template-columns: repeat(5, auto);
     gap: 16px;
+    list-style-type: none;
 }
 
-/* Logo */
+.rodape__coluna_list-redes-sociais {
+    display: inline-grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 16px;
+    list-style-type: none;
+}
+
+.rodape {
+    padding: 60px 12.5%;
+    background-color: var(--cor-texto-principal);
+    margin: 0 auto;
+}
+
+.rodape__coluna_titulo {
+    font-family: var(--fonte-texto);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--cor-texto);
+    line-height: 24px;
+    margin-bottom: 16px;
+}
 
 .rodape__coluna_logo img {
-    width: 150px;
-    height: auto;
+    width: 79.61px;
+    height: 48px;
 }
 
 .rodape__coluna_logo_texto {
-    font-size: 14px;
-    color: #D1D5E0;
+    font-family: var(--fonte-texto);
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--cor-destaque-secundario);
+    line-height: 19.2px;
 }
-
-/* Títulos */
-
-.rodape__coluna_titulo {
-    font-family: var(--fonte-titulo);
-    font-size: 18px;
-    font-weight: 700;
-    color: #39E58C;
-    margin-bottom: 8px;
-}
-
-/* Listas */
 
 .rodape__coluna_list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    list-style-type: none;
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    line-height: 19.2px;
+}
+
+.rodape__coluna_list_item a {
+    color: var(--cor-texto);
+    text-decoration: none;
 }
 
 .rodape__coluna_list_item {
-    font-family: var(--fonte-texto);
-    font-size: 14px;
-    color: #D1D5E0;
-    line-height: 1.5;
+    margin-bottom: 8px;
 }
 
-/* Links */
-
-.rodape__coluna_link {
-    color: #D1D5E0;
-    text-decoration: none;
-    transition: color 0.3s ease;
+.rodape__coluna_list_item:last-child {
+    margin-bottom: 0;
 }
 
-.rodape__coluna_link:hover {
-    color: #39E58C;
-}
-
-/* Pagamentos e redes sociais */
-
-.rodape__pagamentos,
-.rodape__redes_sociais {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-/* Responsividade */
-
-@media (max-width: 1024px) {
-    .rodape {
-        padding: 40px 6%;
+@media screen and (max-width: 768px) {
+    .rodape__linha:first-child {
+        display: grid;
+        grid-template-areas:
+        "logo logo logo"
+        "funcionamento institucional informacoes";
+        justify-content: space-between;
+        column-gap: 68px;
+    }
+    
+    .rodape__linha:first-child .rodape__coluna:nth-child(2) {
+        grid-area: funcionamento;
+        margin-bottom: 24px;
     }
 
-    .rodape__linha {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .rodape {
-        padding: 32px 24px;
+    .rodape__linha:first-child .rodape__coluna:nth-child(3) {
+        grid-area: institucional
     }
 
-    .rodape__linha,
-    .rodape__linha + .rodape__linha {
-        grid-template-columns: 1fr;
-        gap: 28px;
+    .rodape__linha:first-child .rodape__coluna:nth-child(4) {
+        grid-area: informacoes;
     }
 
-    .rodape__linha + .rodape__linha {
-        padding-top: 28px;
+    .rodape__linha:first-child .rodape__coluna_logo {
+        grid-area: logo;
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1.5px solid var(--cor-destaque-secundario);
+    }
+
+    .rodape__linha:last-child {
+        border-top: none;
+        padding-top: 32px;
     }
 }
